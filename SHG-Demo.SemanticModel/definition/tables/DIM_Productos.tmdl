@@ -1,0 +1,39 @@
+table DIM_Productos
+	lineageTag: ff555c5c-ac3a-48fa-be8a-b688e93b0a4a
+
+	column codart_art
+		dataType: string
+		lineageTag: 1e189aab-d6d4-44fc-9407-9e5b3afbc44e
+		summarizeBy: none
+		sourceColumn: codart_art
+
+		annotation SummarizationSetBy = Automatic
+
+	column descri_art
+		dataType: string
+		lineageTag: 97f3ba9b-775c-4ddd-85ae-ee6f20d1b246
+		summarizeBy: none
+		sourceColumn: descri_art
+
+		annotation SummarizationSetBy = Automatic
+
+	column descri_tia
+		dataType: string
+		lineageTag: 2bf117b8-fe60-4399-bb65-a84aa2ad9ae7
+		summarizeBy: none
+		sourceColumn: descri_tia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_Productos = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "HnosGarcia", [Query="SELECT [codart_art]#(lf)      ,[descri_art]#(lf)      ,[descri_tia]#(lf)  FROM [HnosGarcia].[dbo].[v_Producto]#(lf)", CreateNavigationProperties=false])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

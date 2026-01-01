@@ -1,0 +1,114 @@
+table Date
+	lineageTag: 2a954c67-ecdb-4bf0-807c-fbec909cc196
+
+	column Date
+		formatString: General Date
+		lineageTag: 01e23a74-d893-41ed-b503-106bec7cbdf3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: f14b1fd6-672c-4e32-9a59-b16ae0e48ce9
+			defaultHierarchy: LocalDateTable_5fe59509-1a0c-473d-aeda-5a6f146a1913.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR('Date'[Date])
+		formatString: 0
+		lineageTag: 6026cb23-27bd-4fba-99f1-872e82155d51
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = MONTH('Date'[Date])
+		formatString: 0
+		lineageTag: 231c2792-d180-4d8a-9366-ebab019945b9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter =
+			
+			QUARTER('Date'[Date])
+		formatString: 0
+		lineageTag: 9bef9f58-72f2-41ec-837b-762c93eecfb9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName =
+			
+			FORMAT('Date'[Date], "MMMM")
+		lineageTag: 1fdbe6fc-c3f2-4481-8c65-4c8c0c8530dd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Start_of_Month =
+			
+			STARTOFMONTH('Date'[Date])
+		formatString: General Date
+		lineageTag: cedfe5ba-221b-4e81-b665-ddb4235f9036
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 6fc4dcde-731c-4512-ae3e-2752a0abce7e
+			defaultHierarchy: LocalDateTable_c2f2f927-6b92-40fb-9e3d-59afc87748fc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column End_of_Month = ```
+			
+			 ENDOFMONTH('Date'[Date])
+			```
+		formatString: General Date
+		lineageTag: b9b4a46b-2e75-48cc-897e-952b471493c2
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: bc414cac-ee13-4040-ade2-c561b0a75446
+			defaultHierarchy: LocalDateTable_998eb9b8-f39c-4a75-a822-4e671ac3d52b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column day =
+			
+			DAY('Date'[Date])
+		formatString: 0
+		lineageTag: 17b19fd4-3eed-4a14-97f9-8b1e02be2c99
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Start_of_Week =
+			
+			'Date'[Date] - WEEKDAY('Date'[Date], 2) + 1
+		formatString: General Date
+		lineageTag: 500c88b5-d5f4-441f-8ed4-3f3809388523
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: a20ede3d-cff5-4a74-acd9-e17bab341163
+			defaultHierarchy: LocalDateTable_2dc74600-7dcc-4e8a-a412-1e7b05780bdd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth = ```
+			FORMAT('Date'[Date], "YYYY-MM") 
+			```
+		lineageTag: 78b7efa3-462d-42c7-9fcf-eacb656a6e19
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = calculated
+		mode: import
+		source = CALENDARAUTO(4)
+
+	annotation PBI_Id = 17031f117f7244d085e7a94ec1b13567
+

@@ -1,0 +1,159 @@
+table Fact_Ventas
+	lineageTag: 65fdf1a2-5341-4bbc-bc1b-80c4329e578b
+
+	column numfac_dve
+		dataType: int64
+		formatString: 0
+		lineageTag: aed9dda9-3d4c-4f1b-9a13-2a1ea7d62248
+		summarizeBy: sum
+		sourceColumn: numfac_dve
+
+		annotation SummarizationSetBy = Automatic
+
+	column codart_dve
+		dataType: string
+		lineageTag: 59fb6a61-541f-4175-9b11-6476929417dc
+		summarizeBy: none
+		sourceColumn: codart_dve
+
+		annotation SummarizationSetBy = Automatic
+
+	column codcli_hve
+		dataType: int64
+		formatString: 0
+		lineageTag: 31129507-2b99-4138-a80d-73db1be5724c
+		summarizeBy: none
+		sourceColumn: codcli_hve
+
+		annotation SummarizationSetBy = Automatic
+
+	column unidad_dve
+		dataType: int64
+		formatString: 0
+		lineageTag: 479cc3c0-d940-4375-aca6-44a2cce97b4e
+		summarizeBy: sum
+		sourceColumn: unidad_dve
+
+		annotation SummarizationSetBy = Automatic
+
+	column unibas_dve
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f16c1b1-2994-4691-886b-246500fc9746
+		summarizeBy: sum
+		sourceColumn: unibas_dve
+
+		annotation SummarizationSetBy = Automatic
+
+	column factor_dve
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e681e99-5291-4ead-a6cc-ed4e04a61b66
+		summarizeBy: sum
+		sourceColumn: factor_dve
+
+		annotation SummarizationSetBy = Automatic
+
+	column cantid_dve
+		dataType: int64
+		formatString: 0
+		lineageTag: 40b383f3-312c-4abb-9730-016fafa52888
+		summarizeBy: sum
+		sourceColumn: cantid_dve
+
+		annotation SummarizationSetBy = Automatic
+
+	column costo
+		dataType: double
+		lineageTag: 1f882b13-25b7-4245-9f13-73640740b1b0
+		summarizeBy: sum
+		sourceColumn: costo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column precio_dve
+		dataType: double
+		lineageTag: 894d5aa1-f4c5-48ec-90c1-10ebabf2bbd2
+		summarizeBy: sum
+		sourceColumn: precio_dve
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column itbis_dve
+		dataType: double
+		lineageTag: ec7a9e31-1117-4148-8031-7686c148572f
+		summarizeBy: sum
+		sourceColumn: itbis_dve
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column importe_dve
+		dataType: double
+		lineageTag: b61d9058-82a2-44e3-97e0-83694d6354ff
+		summarizeBy: sum
+		sourceColumn: importe_dve
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column feccrea
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 68153771-bd1f-47ac-9391-09a4a700379b
+		summarizeBy: none
+		sourceColumn: feccrea
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecmod
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 751453de-fb31-40b0-ad5a-3e06c4a3d6cc
+		summarizeBy: none
+		sourceColumn: fecmod
+
+		variation Variation
+			isDefault
+			relationship: 24477c59-eb0f-46f6-aa9f-e1671ab192a6
+			defaultHierarchy: LocalDateTable_a0e5767f-3ac7-4f1b-ac61-0d5d209a4244.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column exoitb_dve
+		dataType: double
+		lineageTag: d6a2a8d2-759a-420e-8c00-1d5ba974e0f8
+		summarizeBy: sum
+		sourceColumn: exoitb_dve
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ValortasaItbis_dve
+		dataType: int64
+		formatString: 0
+		lineageTag: c6225f8a-4274-448a-95c5-721cc0e19f5e
+		summarizeBy: sum
+		sourceColumn: ValortasaItbis_dve
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Ventas = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "HnosGarcia", [Query="SELECT [numfac_dve]#(lf)      ,[codart_dve]#(lf)      ,[codcli_hve]#(lf)      ,[unidad_dve]#(lf)      ,[unibas_dve]#(lf)      ,[factor_dve]#(lf)      ,[cantid_dve]#(lf)      ,[costo]#(lf)      ,[precio_dve]#(lf)      ,[itbis_dve]#(lf)      ,[importe_dve]#(lf)      ,[feccrea]#(lf)      ,[fecmod]#(lf)      ,[exoitb_dve]#(lf)      ,[ValortasaItbis_dve]#(lf)  FROM [HnosGarcia].[dbo].[v_Ventas]#(lf)  WHERE YEAR(feccrea) > '2021'", CreateNavigationProperties=false])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,37 @@
+relationship 24477c59-eb0f-46f6-aa9f-e1671ab192a6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Ventas.fecmod
+	toColumn: LocalDateTable_a0e5767f-3ac7-4f1b-ac61-0d5d209a4244.Date
+
+relationship fe21becd-d388-b4d6-c0ef-59e88d9b5d25
+	fromColumn: Fact_Ventas.codart_dve
+	toColumn: DIM_Productos.codart_art
+
+relationship 43e8a039-225e-7759-774c-40c33f31abbe
+	fromColumn: Fact_Ventas.codcli_hve
+	toColumn: DIM_Clientes.codcli
+
+relationship f14b1fd6-672c-4e32-9a59-b16ae0e48ce9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.Date
+	toColumn: LocalDateTable_5fe59509-1a0c-473d-aeda-5a6f146a1913.Date
+
+relationship 7baf33f9-84c6-a534-35c2-a13648a56f83
+	fromColumn: Fact_Ventas.feccrea
+	toColumn: Date.Date
+
+relationship 6fc4dcde-731c-4512-ae3e-2752a0abce7e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.Start_of_Month
+	toColumn: LocalDateTable_c2f2f927-6b92-40fb-9e3d-59afc87748fc.Date
+
+relationship bc414cac-ee13-4040-ade2-c561b0a75446
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.End_of_Month
+	toColumn: LocalDateTable_998eb9b8-f39c-4a75-a822-4e671ac3d52b.Date
+
+relationship a20ede3d-cff5-4a74-acd9-e17bab341163
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Date.Start_of_Week
+	toColumn: LocalDateTable_2dc74600-7dcc-4e8a-a412-1e7b05780bdd.Date
+

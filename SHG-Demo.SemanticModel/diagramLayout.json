@@ -1,0 +1,98 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 702,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "DIM_Clientes",
+          "nodeLineageTag": "b8b81b81-abaa-4d00-ad15-682f3f8fcb41",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 438,
+            "y": 6
+          },
+          "nodeIndex": "DIM_Productos",
+          "nodeLineageTag": "ff555c5c-ac3a-48fa-be8a-b688e93b0a4a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 368,
+            "y": 257
+          },
+          "nodeIndex": "Fact_Ventas",
+          "nodeLineageTag": "65fdf1a2-5341-4bbc-bc1b-80c4329e578b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 722,
+            "y": 178.5
+          },
+          "nodeIndex": "Date",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1006,
+            "y": 226.5
+          },
+          "nodeIndex": "Measure",
+          "nodeLineageTag": "a0a34020-b3f0-4cdb-92b9-b44e70bed75f",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1290,
+            "y": 214.5
+          },
+          "nodeIndex": "Time Calculation",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

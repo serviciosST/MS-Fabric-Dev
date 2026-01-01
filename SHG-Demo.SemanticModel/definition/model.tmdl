@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Fact_Ventas","DIM_Clientes","DIM_Productos","Measure"]
+
+annotation PBI_ProTooling = ["CalcGroup","DevMode"]
+
+ref table Fact_Ventas
+ref table DateTableTemplate_dd85709c-e85c-4b37-8ff3-f2599ec1847a
+ref table LocalDateTable_a0e5767f-3ac7-4f1b-ac61-0d5d209a4244
+ref table DIM_Clientes
+ref table DIM_Productos
+ref table Date
+ref table LocalDateTable_5fe59509-1a0c-473d-aeda-5a6f146a1913
+ref table LocalDateTable_c2f2f927-6b92-40fb-9e3d-59afc87748fc
+ref table LocalDateTable_998eb9b8-f39c-4a75-a822-4e671ac3d52b
+ref table LocalDateTable_2dc74600-7dcc-4e8a-a412-1e7b05780bdd
+ref table Measure
+ref table 'Time Calculation'
+
+ref cultureInfo en-US
+

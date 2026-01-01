@@ -1,0 +1,40 @@
+table 'Time Calculation'
+	lineageTag: 1ee0a871-c462-47b5-b2d2-bcead35988df
+
+	calculationGroup
+
+		calculationItem 'Previous Year (PY)' = CALCULATE(SELECTEDMEASURE(), PREVIOUSYEAR('Date'[Date]))
+
+		calculationItem 'Year-to-Date (YTD)' = CALCULATE(SELECTEDMEASURE(), DATESYTD('Date'[Date]))
+
+		calculationItem 'Year-over-Year (YoY) Growth' =
+				
+				VAR MeasurePriorYear =
+				CALCULATE(
+				    SELECTEDMEASURE(),
+				    SAMEPERIODLASTYEAR('Date'[Date])
+				)
+				RETURN
+				DIVIDE(
+				    (SELECTEDMEASURE() - MeasurePriorYear),
+				    MeasurePriorYear
+				)
+
+	column 'Yearly Calcualation'
+		dataType: string
+		lineageTag: db32bf9a-2558-4883-a8dc-41147ba80506
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: acbb2da1-f0e4-4148-a096-1529e7e479d2
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

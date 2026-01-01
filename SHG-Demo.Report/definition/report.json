@@ -1,0 +1,119 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY25SU11",
+      "reportVersionAtImport": {
+        "visual": "2.4.0",
+        "report": "3.0.0",
+        "page": "2.3.0"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY25SU11",
+          "path": "BaseThemes/CY25SU11.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Logo-Web17017368032888125.png",
+          "path": "Logo-Web17017368032888125.png",
+          "type": "Image"
+        },
+        {
+          "name": "shopping_cart_50dp_FFFFFF_FILL9454505644459498.png",
+          "path": "shopping_cart_50dp_FFFFFF_FILL9454505644459498.png",
+          "type": "Image"
+        },
+        {
+          "name": "home_50dp_FFFFFF_FILL0_wght4005326571017224503.png",
+          "path": "home_50dp_FFFFFF_FILL0_wght4005326571017224503.png",
+          "type": "Image"
+        },
+        {
+          "name": "point_of_sale_50dp_FFFFFF_FILL3742870320678381.png",
+          "path": "point_of_sale_50dp_FFFFFF_FILL3742870320678381.png",
+          "type": "Image"
+        },
+        {
+          "name": "person_50dp_FFFFFF_FILL0_wght46085798545946473.png",
+          "path": "person_50dp_FFFFFF_FILL0_wght46085798545946473.png",
+          "type": "Image"
+        },
+        {
+          "name": "bar_chart_4_bars_50dp_FFFFFF_F824841216589656.png",
+          "path": "bar_chart_4_bars_50dp_FFFFFF_F824841216589656.png",
+          "type": "Image"
+        },
+        {
+          "name": "bar_chart_4_bars_50dp_FFFFFF_F36047837933723137.png",
+          "path": "bar_chart_4_bars_50dp_FFFFFF_F36047837933723137.png",
+          "type": "Image"
+        },
+        {
+          "name": "shopping_cart_50dp_FFFFFF_FILL8584307503816403.png",
+          "path": "shopping_cart_50dp_FFFFFF_FILL8584307503816403.png",
+          "type": "Image"
+        },
+        {
+          "name": "real_estate_agent_30dp_12239E_7767636601769805.png",
+          "path": "real_estate_agent_30dp_12239E_7767636601769805.png",
+          "type": "Image"
+        },
+        {
+          "name": "attach_money_30dp_12239E_FILL011787248674326167.png",
+          "path": "attach_money_30dp_12239E_FILL011787248674326167.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

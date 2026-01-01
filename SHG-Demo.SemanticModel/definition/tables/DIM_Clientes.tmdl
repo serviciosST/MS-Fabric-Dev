@@ -1,0 +1,120 @@
+table DIM_Clientes
+	lineageTag: b8b81b81-abaa-4d00-ad15-682f3f8fcb41
+
+	column codcli
+		dataType: int64
+		formatString: 0
+		lineageTag: 09563323-4646-4838-a450-e6a2c02f87d9
+		summarizeBy: none
+		sourceColumn: codcli
+
+		annotation SummarizationSetBy = Automatic
+
+	column rnc
+		dataType: string
+		lineageTag: 2bec3d24-f501-4322-be46-b6700db3b14d
+		summarizeBy: none
+		sourceColumn: rnc
+
+		annotation SummarizationSetBy = Automatic
+
+	column razonsocial
+		dataType: string
+		lineageTag: e8d0e7e4-a15f-4614-8d1a-8891eaf90390
+		summarizeBy: none
+		sourceColumn: razonsocial
+
+		annotation SummarizationSetBy = Automatic
+
+	column direccion
+		dataType: string
+		lineageTag: cb8b9b62-467b-41f1-ad40-5bf5184452d9
+		summarizeBy: none
+		sourceColumn: direccion
+
+		annotation SummarizationSetBy = Automatic
+
+	column canal
+		dataType: string
+		lineageTag: fb143679-6840-4f33-88b4-426c521495f5
+		summarizeBy: none
+		sourceColumn: canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcanal
+		dataType: string
+		lineageTag: 336a5d26-bb8f-4c21-9351-dd1d63dba674
+		summarizeBy: none
+		sourceColumn: subcanal
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: 34a46f55-24ff-4709-87c3-4d8ee91ae81e
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column barrio
+		dataType: string
+		lineageTag: fe1791ee-9b97-409d-bfc1-d9b207f56629
+		summarizeBy: none
+		sourceColumn: barrio
+
+		annotation SummarizationSetBy = Automatic
+
+	column municipio
+		dataType: string
+		lineageTag: 7b4eca45-eda2-4e8b-8384-aab4b9e0a1bf
+		summarizeBy: none
+		sourceColumn: municipio
+
+		annotation SummarizationSetBy = Automatic
+
+	column provincia
+		dataType: string
+		lineageTag: 75145d15-e4ce-4d0e-90d1-4b857f495fcc
+		summarizeBy: none
+		sourceColumn: provincia
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 682c82e2-6786-4c97-89bf-6cbe4de3d321
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado
+		dataType: string
+		lineageTag: 30e7e76d-7404-4042-848d-e330533022c1
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column desvendedor
+		dataType: string
+		lineageTag: c0fb8849-65f1-4e3e-91fe-9a3177f146e4
+		summarizeBy: none
+		sourceColumn: desvendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_Clientes = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "HnosGarcia", [Query="SELECT [codcli]#(lf)      ,[rnc]#(lf)      ,[razonsocial]#(lf)      ,[direccion]#(lf)      ,[canal]#(lf)      ,[subcanal]#(lf)      ,[sector]#(lf)      ,[barrio]#(lf)      ,[municipio]#(lf)      ,[provincia]#(lf)      ,[region]#(lf)      ,[estado]#(lf)      ,[desvendedor]#(lf)  FROM [HnosGarcia].[dbo].[v_Clientes]", CreateNavigationProperties=false])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
